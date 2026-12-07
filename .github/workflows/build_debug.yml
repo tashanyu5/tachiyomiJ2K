@@ -2,7 +2,7 @@ name: Build Debug APK
 on:
   push:
     branches:
-      - feat/solo-page-break
+      - 'feat/**'
   workflow_dispatch:
 
 jobs:
