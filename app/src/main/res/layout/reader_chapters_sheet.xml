@@ -89,6 +89,15 @@
             android:tooltipText="@string/shift_one_page_over" />
 
         <com.google.android.material.button.MaterialButton
+            android:id="@+id/solo_page_button"
+            style="@style/Widget.Tachiyomi.Button.ReaderIcon"
+            app:icon="@drawable/ic_single_page_24dp"
+            android:contentDescription="@string/single_page"
+            android:tooltipText="@string/single_page"
+            android:visibility="gone"
+            tools:visibility="visible" />
+
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/display_options"
             style="@style/Widget.Tachiyomi.Button.ReaderIcon"
             app:icon="@drawable/ic_tune_24dp"

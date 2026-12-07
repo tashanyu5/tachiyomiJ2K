@@ -666,6 +666,20 @@ abstract class PagerViewer(
         adapter.splitDoublePages(currentPage)
     }
 
+    fun toggleCurrentPageSolo(): Boolean? {
+        val currentSlot = adapter.joinedItems.getOrNull(pager.currentItem) ?: return null
+        val page = currentSlot.first as? ReaderPage ?: return null
+        if (page.fullPage == true) return null
+        page.manualSoloPage = !page.manualSoloPage
+        adapter.splitDoublePages(page)
+        return page.manualSoloPage
+    }
+
+    fun isCurrentPageManualSolo(): Boolean {
+        val page = adapter.joinedItems.getOrNull(pager.currentItem)?.first as? ReaderPage
+        return page?.manualSoloPage == true
+    }
+
     /**
      * Called from the containing activity when a generic motion [event] is received. It should
      * return true if the event was handled, false otherwise.

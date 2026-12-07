@@ -68,7 +68,7 @@ class PagerViewerAdapter(
             // however we should take account full pages when deciding
             val numberOfFullPages =
                 (
-                    chapters.prevChapter.pages?.count { it.fullPage == true || it.isolatedPage }
+                    chapters.prevChapter.pages?.count { it.fullPage == true || it.alonePage }
                         ?: 0
                 )
             if (prevPages != null) {
@@ -303,20 +303,15 @@ class PagerViewerAdapter(
                 // Step 4: Add blanks for chunking
                 var itemIndex = 0
                 while (itemIndex < items.size) {
-                    items[itemIndex]?.isolatedPage = false
-                    if (items[itemIndex]?.fullPage == true || items[itemIndex]?.shiftedPage == true) {
-                        // Add a 'blank' page after each full page. It will be used when chunked to solo a page
+                    val page = items[itemIndex]
+                    page?.isolatedPage = false
+                    if (page?.fullPage == true || page?.shiftedPage == true || page?.manualSoloPage == true) {
                         items.add(itemIndex + 1, null)
-                        if (items[itemIndex]?.fullPage == true &&
+                        if ((page.fullPage == true || page.manualSoloPage) &&
                             itemIndex > 0 &&
                             items[itemIndex - 1] != null &&
                             (itemIndex - 1) % 2 == 0
                         ) {
-                            // If a page is a full page, check if the previous page needs to be isolated
-                            // we should check if it's an even or odd page, since even pages need shifting
-                            // For example if Page 1 is full, Page 0 needs to be isolated
-                            // No need to take account shifted pages, because null additions should
-                            // always have an odd index in the list
                             items[itemIndex - 1]?.isolatedPage = true
                             items.add(itemIndex, null)
                             itemIndex++

@@ -566,6 +566,7 @@ class ReaderActivity : BaseActivity<ReaderActivityBinding>() {
         val splitItem = menu.findItem(R.id.action_shift_double_page)
         splitItem?.isVisible = ((viewer as? PagerViewer)?.config?.doublePages ?: false) && !canShowSplitAtBottom()
         binding.chaptersSheet.shiftPageButton.isVisible = ((viewer as? PagerViewer)?.config?.doublePages ?: false) && canShowSplitAtBottom()
+        binding.chaptersSheet.soloPageButton.isVisible = (viewer as? PagerViewer)?.config?.doublePages == true
         updateSums()
         (viewer as? PagerViewer)?.config?.let { config ->
             val icon =
@@ -822,6 +823,7 @@ class ReaderActivity : BaseActivity<ReaderActivityBinding>() {
             shiftPageButton.isVisible =
                 ((viewer as? PagerViewer)?.config?.doublePages ?: false) &&
                 canShowSplitAtBottom()
+            soloPageButton.isVisible = (viewer as? PagerViewer)?.config?.doublePages == true
             updateSums()
         }
         binding.toolbar.menu
@@ -842,6 +844,7 @@ class ReaderActivity : BaseActivity<ReaderActivityBinding>() {
                     cropBordersSheetButton,
                     doublePage,
                     shiftPageButton,
+                    soloPageButton,
                 ).count { it.isVisible }
             // Plus one for the always visible settings button
             buttonGroup.weightSum = 1f + visibleButtons
@@ -1177,6 +1180,17 @@ class ReaderActivity : BaseActivity<ReaderActivityBinding>() {
         binding.chaptersSheet.shiftPageButton.setOnClickListener {
             shiftDoublePages()
             manuallyShiftedPages = true
+        }
+        
+        binding.chaptersSheet.soloPageButton.setOnClickListener {
+            val pViewer = viewer as? PagerViewer ?: return@setOnClickListener
+            val isSolo = pViewer.toggleCurrentPageSolo() ?: return@setOnClickListener
+            manuallyShiftedPages = true
+            binding.chaptersSheet.soloPageButton.icon =
+                ContextCompat.getDrawable(
+                    this,
+                    if (isSolo) R.drawable.ic_book_open_split_24dp else R.drawable.ic_single_page_24dp,
+                )
         }
 
         binding.readerNav.leftChapter.setOnClickListener { loadAdjacentChapter(false) }

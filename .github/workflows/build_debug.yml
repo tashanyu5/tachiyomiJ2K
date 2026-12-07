@@ -1,0 +1,30 @@
+name: Build Debug APK
+on:
+  push:
+    branches:
+      - feat/solo-page-break
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-java@v4
+        with:
+          java-version: 21
+          distribution: temurin
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Copy CI gradle.properties
+        run: |
+          mkdir -p ~/.gradle
+          cp .github/runner-files/ci-gradle.properties ~/.gradle/gradle.properties
+      - name: Build Debug APK
+        run: ./gradlew assembleStandardDebug
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: tachiyomij2k-solo-page-debug
+          path: app/build/outputs/apk/standard/debug/*.apk
