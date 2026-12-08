@@ -1,3 +1,19 @@
+## 个人自用分支说明
+
+本仓库是基于 [TachiyomiJ2K](https://github.com/Jays2Kings/tachiyomiJ2K) 的个人自用修改版，**非官方发布**，不提供长期维护或问题支持。原版使用与反馈请前往上游仓库。
+
+### 改动内容
+
+- **双页模式手动单页标记**：阅读器底部快捷栏新增单页标记按钮。遇到目录、插页或单页彩图导致后续跨页错位时，可将当前组合中阅读顺序靠前的那一页标记为不参与配对，支持同一章节内多处标记。原有的「翻一页」按钮保持保留。
+- **独立安装与自更新**：修改应用显示名称与 `release` 包名后缀（`.j2k.solo`），使用个人签名构建，可与原版并存；应用内更新检测改为指向本仓库 Releases。
+- **构建与依赖调整**：将 `FlexibleAdapter` 依赖由 JitPack 旧镜像切换至 Maven Central（`eu.davidea:flexible-adapter:5.1.0`、`eu.davidea:flexible-adapter-ui:1.0.0`），并添加用于手动构建与签名发版的 GitHub Actions 工作流。
+
+### 已知限制
+
+- 单页标记仅在当前阅读会话中生效，退出章节后会重置。
+- 与原版包名和签名不同，无法直接覆盖安装；迁移数据请先在原版导出备份后再导入。
+
+
 | Download | Contribute | Support Server |
 |-------|----------|---------|
 | [![release](https://img.shields.io/github/release/jays2kings/tachiyomi.svg?maxAge=3600&label=download)](https://github.com/jays2kings/tachiyomiJ2K/releases) | [![Translation status](https://hosted.weblate.org/widgets/tachiyomi/-/tachiyomi-j2k/svg-badge.svg)](https://hosted.weblate.org/engage/tachiyomi/?utm_source=widget) | [![Discord](https://img.shields.io/discord/349436576037732353.svg?label=discord&labelColor=7289da&color=2c2f33&style=flat)](https://discord.gg/mihon) |
