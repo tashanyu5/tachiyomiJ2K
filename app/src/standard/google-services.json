@@ -37,6 +37,25 @@
     },
     {
       "client_info": {
+        "mobilesdk_app_id": "1:822770527911:android:0000000000000000000000",
+        "android_client_info": {
+          "package_name": "eu.kanade.tachiyomi.j2k.solo"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDummyKeyForLocalBuildOnly000000"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
         "mobilesdk_app_id": "1:822770527911:android:6a6b549297ff51a85a7582",
         "android_client_info": {
           "package_name": "eu.kanade.tachiyomi.j2k"
